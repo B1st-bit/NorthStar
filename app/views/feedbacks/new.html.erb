@@ -1,0 +1,24 @@
+<div class="container">
+<h1>📨 Зворотній зв’язок</h1>
+
+<%= form_with model: @feedback do |f| %>
+
+  <p>
+    <%= f.label :name, "Ваше ім’я" %><br>
+    <%= f.text_field :name %>
+  </p>
+
+  <p>
+    <%= f.label :email, "Email" %><br>
+    <%= f.email_field :email %>
+  </p>
+
+  <p>
+    <%= f.label :message, "Повідомлення" %><br>
+    <%= f.text_area :message %>
+  </p>
+
+  <%= f.submit "Надіслати" %>
+
+<% end %>
+</div>

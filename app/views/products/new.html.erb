@@ -1,0 +1,34 @@
+<div class="container">
+
+<h1>Додати товар</h1>
+
+<%= form_with model: @product, local: true do |f| %>
+  <div>
+    <%= f.label :title, "Назва" %><br>
+    <%= f.text_field :title %>
+  </div>
+
+  <div>
+    <%= f.label :description, "Опис" %><br>
+    <%= f.text_area :description %>
+  </div>
+
+  <div>
+    <%= f.label :price, "Ціна" %><br>
+    <%= f.number_field :price, step: 0.01 %>
+  </div>
+
+  <div>
+    <%= f.label :stock, "Кількість" %><br>
+    <%= f.number_field :stock %>
+  </div>
+
+  <div>
+    <%= f.label :image, "Фото товару" %><br>
+    <%= f.file_field :image %>
+  </div>
+
+  <%= f.submit "Зберегти" %>
+<% end %>
+    
+</div>

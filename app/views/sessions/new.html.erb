@@ -1,0 +1,26 @@
+<div class="container">
+
+<h1>Вхід</h1>
+
+<%= form_with url: session_path, local: true do |form| %>
+
+  <div>
+    <%= label_tag :name, "Ім'я" %><br>
+    <%= text_field_tag :name %>
+  </div>
+
+  <div>
+    <%= label_tag :password, "Пароль" %><br>
+    <%= password_field_tag :password %>
+  </div>
+
+  <div>
+    <%= submit_tag "Увійти" %>
+  </div>
+
+<% end %>
+
+<% if flash[:alert] %>
+  <p style="color: red;"><%= flash[:alert] %></p>
+<% end %>
+</div>

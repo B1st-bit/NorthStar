@@ -1,0 +1,12 @@
+<div class="container">
+
+<h1>📬 Звернення користувачів</h1>
+
+<% @feedbacks.each do |f| %>
+  <div style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+    <b><%= f.name %></b> (<%= f.email %>)
+    <p><%= f.message %></p>
+    <small><%= f.created_at.strftime("%d.%m.%Y %H:%M") %></small>
+  </div>
+<% end %>
+</div>

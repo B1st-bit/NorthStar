@@ -1,0 +1,56 @@
+<div class="container">
+
+<% if flash[:alert] %>
+  <div class="alert alert-danger">
+    ⚠️ <%= flash[:alert] %>
+  </div>
+<% end %>
+
+
+<h1>📦 Оформлення замовлення</h1>
+
+<h3>🛒 Ваше замовлення:</h3>
+
+<ul>
+  <% total = 0 %>
+  <% @products.each do |product| %>
+    <% quantity = session[:cart][product.id.to_s] %>
+    <% sum = product.price * quantity %>
+    <% total += sum %>
+
+    <li>
+      <%= product.title %> —
+      <%= quantity %> × <%= product.price %> грн =
+      <b><%= sum %> грн</b>
+    </li>
+  <% end %>
+</ul>
+
+<hr>
+
+<h3>💰 Загальна сума: <%= total %> грн</h3>
+
+<hr>
+
+<%= form_with url: orders_path, method: :post do %>
+
+  <h3>🚚 Спосіб доставки</h3>
+  <%= select_tag :delivery,
+        options_for_select(["Нова Пошта", "Укрпошта", "Самовивіз"]),
+        required: true %>
+
+  <h3>💳 Спосіб оплати</h3>
+  <%= select_tag :payment,
+        options_for_select(["Картка", "Післяплата", "Готівка"]),
+        required: true %>
+
+  <br><br>
+
+  <%= submit_tag "💳 Підтвердити та оплатити" %>
+
+<% end %>
+
+<br>
+
+<%= link_to "⬅ Повернутись у корзину", cart_path %>
+</div>

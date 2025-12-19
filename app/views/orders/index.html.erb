@@ -1,0 +1,32 @@
+<div class="container">
+
+<h1>📦 Мої замовлення</h1>
+
+<% @orders.each do |order| %>
+  <div style="border:1px solid #ccc; padding:10px; margin-bottom:20px;">
+   <p><b>🔑 Код замовлення:</b> <%= order.code %></p>
+<p><b>📅 Дата:</b> <%= l(order.created_at, format: :short) %></p>
+<p><b>📦 Статус:</b> <%= order.status %></p>
+<p><b>💰 Сума:</b> <%= order.total_price %> грн</p>
+
+
+    <h4>Товари:</h4>
+    <ul>
+      <% order.order_items.each do |item| %>
+        <li>
+          <%= item.product.title %> —
+          <%= item.quantity %> шт.
+
+          <%= link_to "✍️ Залишити відгук",
+                new_review_path(product_id: item.product.id) %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<hr>
+
+<%= link_to "⬅️ Повернутися на головну", dashboard_path %>
+
+</div>

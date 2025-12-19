@@ -1,0 +1,44 @@
+<div class="container">
+
+<h1>Каталог товарів 🎄</h1>
+
+<% if admin? %>
+  <%= link_to "➕ Додати товар", new_product_path %>
+<% end %>
+
+<hr>
+
+<% @products.each do |product| %>
+  <div style="border:1px solid #ccc; padding:10px; margin-bottom:15px;">
+
+    <% if product.image.attached? %>
+      <%= image_tag product.image, width: 200 %>
+    <% end %>
+
+    <h3><%= product.title %></h3>
+    <p><%= product.description %></p>
+    <p><strong>Ціна:</strong> <%= product.price %> грн</p>
+
+    <% if admin? %>
+      <%= link_to "✏️ Редагувати", edit_product_path(product) %> |
+      <%= link_to "🗑 Видалити", product_path(product),
+            method: :delete,
+            data: { confirm: "Ви впевнені?" } %>
+    <% end %>
+
+    <br><br>
+<% if product.stock > 0 %>
+  <%= button_to "🛒 Додати в корзину",
+        add_cart_path(product),
+        method: :post %>
+<% else %>
+  <p style="color:red;"><b>❌ Немає в наявності</b></p>
+<% end %>
+
+
+<hr>
+
+<%= link_to "⬅️ Повернутися на головну", dashboard_path %>
+
+<% end %>
+</div>

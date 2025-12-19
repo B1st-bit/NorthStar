@@ -1,0 +1,19 @@
+<div class="container">
+
+<h1>Особистий кабінет</h1>
+
+<p>Вітаємо, <strong><%= @user.name %></strong> 🎄</p>
+
+<ul>
+  <li><%= link_to "Каталог товарів", products_path %></li>
+<li><%= link_to "Корзина", cart_path %></li>
+<li><%= link_to "Мої замовлення", orders_path %></li>
+<% if admin? %>
+    <%= link_to "📬 Звернення користувачів", feedbacks_path %>
+  <% else %>
+    <%= link_to "📨 Зворотній зв’язок", new_feedback_path %>
+  <% end %>
+</ul>
+
+<%= button_to "Вийти", session_path, method: :delete %>
+</div>
