@@ -72,3 +72,5 @@ production:
     <<: *primary_production
     database: cristmas_app_production_cable
     migrations_paths: db/cable_migrate
+  url: <%= ENV["postgresql://cristmas_app_db_user:Tn7J9ie6bSCRJ0Tr9wvTrF2csvCgnJEV@dpg-d53at3ogjchc73f2s7qg-a/cristmas_app_db"] %>
+
